@@ -64,7 +64,18 @@ export class AuthService {
   private load(): Session | null {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as Session) : null;
+      if (!raw) {
+        return null;
+      }
+      const parsed: unknown = JSON.parse(raw);
+      if (
+        typeof parsed == 'object' && parsed !== null &&
+        typeof (parsed as Session).token === 'string' &&
+        typeof (parsed as Session).expiresAt === 'number'
+      ) {
+        return parsed as Session;
+      }
+      return null;
     } catch {
       return null;
     }
