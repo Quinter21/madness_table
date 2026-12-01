@@ -50,7 +50,7 @@ export class Login {
       case 400:
         return 'Revisa los datos introducidos';
       case 401:
-        return 'Datos incorrectos';
+        return 'Email o contraseña incorrectos';
       default:
         return 'Ha ocurrido un error inesperado. Inténtalo de nuevo';
     }
