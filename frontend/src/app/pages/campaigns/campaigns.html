@@ -1,0 +1,29 @@
+<main class="campaigns">
+  <header>
+    <h1>Mis campañas</h1>
+    <button type="button" (click)="logout()">Salir</button>
+  </header>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  } @else {
+    @if (campaigns(); as list) {
+      @if (list.length === 0) {
+        <p class="empty">Aún no participas en ninguna campaña.</p>
+      } @else {
+        <ul>
+          @for (campaign of list; track campaign.id) {
+            <li>
+              <strong>{{ campaign.name }}</strong>
+              <span class="role">
+                {{ campaign.myRole === 'GUARDIAN' ? 'Guardián' : 'Jugador' }}
+              </span>
+            </li>
+          }
+        </ul>
+      }
+    } @else {
+      <p class="empty">Cargando…</p>
+    }
+  }
+</main>

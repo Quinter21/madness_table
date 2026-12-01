@@ -1,0 +1,58 @@
+.login {
+  max-width: 22rem;
+  margin: 12vh auto;
+  padding: 2rem;
+  background: var(--surface);
+  border-radius: 0.75rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+input {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #343848;
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: #0c1511;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.field-error,
+.error {
+  color: var(--danger);
+}
